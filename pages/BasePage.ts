@@ -19,7 +19,10 @@ export class BasePage {
   }
 
   async navigateToLogin(): Promise<void> {
-    await this.loginLink.click();
+    await this.page.goto(
+      new URL("login", envConfig.baseURL).toString(),
+      { waitUntil: "domcontentloaded" }
+    );
   }
 
   async getPageTitle(): Promise<string> {

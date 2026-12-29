@@ -36,6 +36,6 @@ export class LoginPage extends BasePage {
   }
 
   async verifyLoggedOut(): Promise<void> {
-    await expect(this.loginLink).toBeVisible();
+    await expect(this.emailInput).toBeVisible();
   }
 }
